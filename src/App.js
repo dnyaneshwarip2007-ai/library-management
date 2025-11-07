@@ -13,7 +13,7 @@ const PrivateRoute = ({children})=>{
 }
 
 const PublicRoute = ({ children }) => {
-  return getCurrentUser() ? <Navigate to="/home" /> : children;
+  return getCurrentUser() ? <Navigate to="/" /> : children;
 };
 
 
@@ -25,7 +25,7 @@ function App() {
       <Route path="/signup" element={<PublicRoute><Signup /></PublicRoute>} />
         <Route path="/dashboard" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
         <Route path="/books" element={<PrivateRoute><Books /></PrivateRoute>} />
-        <Route path="/admin" element={<PrivateRoute><AdminLogin /></PrivateRoute>} />
+        <Route path="/admin" element={<AdminLogin />}/>
         <Route path="/admin/dashboard" element={<PrivateRoute><AdminDashboard /></PrivateRoute>} />
       </Routes>
     </>
